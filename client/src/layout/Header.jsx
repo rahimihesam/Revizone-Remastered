@@ -67,6 +67,11 @@ export default function Header({ theme, onToggleTheme, onOpenDrawer, searchOpen,
               <Link className="rz-header-link" to={roleHome(user.role)}>
                 <i className="fas fa-user" /> <span>پنل من</span>
               </Link>
+              {user.role !== 'user' && (
+                <Link className="rz-header-link" to="/dashboard">
+                  <i className="fas fa-heart" /> <span>علاقه‌مندی‌ها</span>
+                </Link>
+              )}
               <button type="button" className="rz-header-link" onClick={logout} aria-label="خروج">
                 <i className="fas fa-right-from-bracket" /> <span>خروج</span>
               </button>
