@@ -13,7 +13,6 @@ const links = [
 export default function Drawer({ open, onClose }) {
   const { user } = useAuth()
   const all = user ? [...links, [roleHome(user.role), 'پنل من']] : [...links, ['/login', 'ورود'], ['/register', 'ثبت‌نام']]
-  if (user && user.role !== 'user') all.push(['/dashboard', 'علاقه‌مندی‌ها'])
   return (
     <>
       <div className={`drawer-backdrop${open ? ' open' : ''}`} tabIndex={-1} onClick={onClose} />
